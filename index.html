@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPTEL Cloud Computing Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="boss-btn" id="boss-btn">👔</button>
+
+    <div class="boss-screen hidden" id="boss-screen">
+        <div class="boss-note">
+            <div class="boss-note-title">Module 7.3: Virtualization and Containerization</div>
+            <ol>
+                <li>Definition and Differences</li>
+                <li>Benefits of Containerization</li>
+                <li>Recent research in workload isolation</li>
+                <li>Resource allocation strategies</li>
+                <li>Security considerations</li>
+            </ol>
+            <p style="margin-top: 16px; color: #94a3b8; font-size: 0.95em;">(Click anywhere to return)</p>
+        </div>
+    </div>
+
+    <div class="centerer">
+        
+        <div id="username-screen">
+            <h1 class="main-title">NPTEL Cloud Computing</h1>
+            <p class="subtitle">Welcome! Let's get started</p>
+            <form class="username-form" onsubmit="return false;">
+                <label class="username-label">Enter Your Name</label>
+                <input type="text" id="username-input" class="username-input" placeholder="Your name..." autocomplete="off">
+                <button type="button" id="start-quiz-btn" class="big-btn">Start Quiz</button>
+            </form>
+        </div>
+
+        <div id="start-screen" class="hidden">
+            <h1 class="main-title">Welcome, <span id="display-username">User</span>! 👋</h1>
+            <p class="subtitle">Select Your Test</p>
+
+            <div class="content-wrapper">
+                <div class="week-section">
+                    <h2 class="section-title">📚 Weekly Tests</h2>
+                    <div class="week-grid" id="week-btns">
+                        </div>
+                </div>
+
+                <div class="combined-section">
+                    <h2 class="section-title">🎯 Combined Tests</h2>
+                    <div class="combined-buttons">
+                        <button class="combined-btn" data-type="mid">
+                            <span class="btn-icon">📝</span>
+                            <div>
+                                <div class="btn-text">Mid-Term</div>
+                                <div class="btn-detail">Weeks 1-6</div>
+                            </div>
+                        </button>
+
+                        <button class="combined-btn" data-type="final">
+                            <span class="btn-icon">🎓</span>
+                            <div>
+                                <div class="btn-text">Finals</div>
+                                <div class="btn-detail">Weeks 7-12</div>
+                            </div>
+                        </button>
+
+                        <button class="combined-btn" data-type="all">
+                            <span class="btn-icon">🚀</span>
+                            <div>
+                                <div class="btn-text">Full Test</div>
+                                <div class="btn-detail">All Weeks</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-section">
+                <h2 class="section-title">📝 Assignment Practice</h2>
+                <div class="practice-buttons">
+                    <button class="combined-btn" id="assignment-practice-btn">
+                        <span class="btn-icon">✍️</span>
+                        <div>
+                            <div class="btn-text">Assignment Questions</div>
+                            <div class="btn-detail">Practice All Assignments</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <button class="leaderboard-toggle-btn" id="show-leaderboard-btn">🏆 View Leaderboard</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="quiz-header">
+                <button class="back-btn" id="exit-quiz-btn">← Exit Quiz</button>
+                <div class="header-right">
+                    <span class="progressbar" id="progressbar">Question 0 / 0</span>
+                    <span class="scorebar" id="scorebar">Score: 0</span>
+                </div>
+            </div>
+
+            <div class="question" id="question">Question appears here</div>
+            <div class="options" id="options"></div>
+            <p class="feedback-msg" id="feedback"></p>
+            
+            <div class="explanation-box hidden" id="explanation-box">
+                <div class="explanation-header">📖 Explanation</div>
+                <div class="correct-answer" id="correct-answer"></div>
+                <div class="explanation-text" id="explanation-text"></div>
+            </div>
+
+            <button class="next-btn hidden" id="next-btn">Next Question →</button>
+        </div>
+
+        <div id="final-score-screen" class="hidden">
+            <div class="trophy">🏆</div>
+            <p class="final-score-msg" id="score-msg">Great job!</p>
+            <p class="score-details" id="score-details">Score: 0/0</p>
+            <button class="big-btn try-again" id="try-again-btn">Try Again?</button>
+            <button class="big-btn leaderboard-btn" id="view-leaderboard-btn">View Leaderboard</button>
+        </div>
+
+        <div id="leaderboard-screen" class="hidden">
+            <h1 class="main-title">🏆 Leaderboard 🏆</h1>
+            <p class="subtitle">Top Performers</p>
+            <div id="leaderboard-content"></div>
+            <div class="leaderboard-actions">
+                <button class="big-btn" id="back-from-leaderboard-btn">Back to Menu</button>
+                <button class="clear-btn" id="clear-leaderboard-btn">Clear Leaderboard</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/questions/week1.js"></script>
+    <script src="js/questions/week2.js"></script>
+    <script src="js/questions/week3.js"></script>
+    <script src="js/questions/week4.js"></script>
+    <script src="js/questions/week5.js"></script>
+    <script src="js/questions/week6.js"></script>
+    <script src="js/questions/week7.js"></script>
+    <script src="js/questions/week8.js"></script>
+    <script src="js/questions/week9.js"></script>
+    <script src="js/questions/week10.js"></script>
+    <script src="js/questions/week11.js"></script>
+    <script src="js/questions/week12.js"></script>
+    <script src="js/questions/assignments.js"></script>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
